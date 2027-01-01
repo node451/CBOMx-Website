@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary, Container &amp; Firmware Cryptography Scanner | CBOMx Coverage</title>
+  <meta name="description" content="See CBOMx detection coverage for ELF, PE, Mach-O, Docker and OCI archives, and firmware. Learn how cryptography evidence appears in CycloneDX CBOM reports.">
+  <link rel="canonical" href="https://node451.github.io/CBOMx-Website/detection-coverage/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CBOMx">
+  <meta property="og:title" content="Binary, Container &amp; Firmware Cryptography Scanner | CBOMx Coverage">
+  <meta property="og:description" content="See CBOMx detection coverage for ELF, PE, Mach-O, Docker and OCI archives, and firmware. Learn how cryptography evidence appears in CycloneDX CBOM reports.">
+  <meta property="og:url" content="https://node451.github.io/CBOMx-Website/detection-coverage/">
+  <meta property="og:image" content="https://node451.github.io/CBOMx-Website/assets/scan-preview.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="880">
+  <meta property="og:image:alt" content="CBOMx terminal output showing a SHA-1 policy finding">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/cbomx.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../"><img src="../assets/cbomx.png" width="34" height="34" alt="">CBOMx</a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../get-started/">Get started</a>
+        <a href="../detection-coverage/" aria-current="page">Coverage</a>
+        <a href="../post-quantum-cryptography/" aria-label="Post-quantum cryptography discovery">PQC</a>
+        <a href="../ci-policy/">CI policy</a>
+      </nav>
+      <a class="source-link" href="https://github.com/AKG451/CBOMX">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container guide">
+      <header class="guide-heading">
+        <h1>Cryptography detection coverage</h1>
+        <p class="lead">CBOMx inventories cryptographic evidence in compiled software. The evidence type tells you what the scanner actually found and how to interpret it.</p>
+      </header>
+      <div class="guide-body">
+        <section>
+          <h2>Supported artifacts</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Inputs and scan scope</caption>
+              <thead><tr><th scope="col">Input</th><th scope="col">Examples and scope</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Executables and libraries</th><td>ELF, Windows PE, Mach-O, and Unix static archives. CBOMx can scan a single file or a directory of artifacts.</td></tr>
+                <tr><th scope="row">Container images</th><td>Docker <code>save</code> and OCI tar archives. The default image scan reconstructs the effective filesystem. Use <code>--all-layers</code> for a layer-by-layer inventory.</td></tr>
+                <tr><th scope="row">Firmware</th><td>Supported embedded formats include SquashFS, U-Boot uImage, and CPIO. Raw firmware may yield recognizable constants and OIDs.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h2>What a finding means</h2>
+          <dl class="definitions">
+            <dt>Imported symbol</dt><dd>An algorithm-specific dependency referenced by the scanned artifact.</dd>
+            <dt>Defined symbol</dt><dd>An algorithm-specific symbol defined in the scanned artifact.</dd>
+            <dt>Recognized constant</dt><dd>A byte pattern associated with a possible embedded implementation. Some signatures are shared across algorithms or parameter sets.</dd>
+            <dt>Object identifier (OID)</dt><dd>An encoded or textual reference to an algorithm. Bare identifiers appear in the inventory and are excluded from policy by default.</dd>
+            <dt>Certificate and protocol markers</dt><dd>Parsed X.509 certificate properties and recognized markers such as TLS or SSH versions and cipher suites. Confirm enabled protocols in the deployed environment.</dd>
+          </dl>
+        </section>
+        <section>
+          <h2>What does complete coverage mean?</h2>
+          <p>A complete scan found no coverage failure in the selected, supported inputs. Static detection can miss stripped or inlined implementations, encrypted code, runtime-loaded providers, and dependencies outside the scan scope. A complete report still needs to be interpreted in that context.</p>
+          <p>Read the <a href="https://github.com/AKG451/CBOMX/blob/main/docs/DETECTION_COVERAGE.md">technical evidence reference</a> and the <a href="https://github.com/AKG451/CBOMX/blob/main/docs/BENCHMARKS.md">benchmark guide</a>, or see how these distinctions affect <a href="../post-quantum-cryptography/">post-quantum discovery</a>.</p>
+        </section></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="../"><img src="../assets/cbomx.png" width="28" height="28" alt="">CBOMx</a>
+      <p>Website maintained by <a href="https://github.com/node451">Node451</a></p>
+      <nav aria-label="Project links">
+        <a href="https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1">Release</a>
+        <a href="https://github.com/AKG451/CBOMX/issues/new?template=alpha_feedback.yml">Alpha feedback</a>
+        <a href="https://github.com/node451/CBOMx-Website#contributing">Contribute to this site</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
