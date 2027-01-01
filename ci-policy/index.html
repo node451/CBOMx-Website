@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cryptography Policy Checks in CI &amp; GitHub Actions | CBOMx</title>
+  <meta name="description" content="Scan release artifacts in CI, export CycloneDX CBOM and SARIF, and fail builds on deprecated or quantum-vulnerable crypto with CBOMx.">
+  <link rel="canonical" href="https://node451.github.io/CBOMx-Website/ci-policy/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CBOMx">
+  <meta property="og:title" content="Cryptography Policy Checks in CI &amp; GitHub Actions | CBOMx">
+  <meta property="og:description" content="Scan release artifacts in CI, export CycloneDX CBOM and SARIF, and fail builds on deprecated or quantum-vulnerable crypto with CBOMx.">
+  <meta property="og:url" content="https://node451.github.io/CBOMx-Website/ci-policy/">
+  <meta property="og:image" content="https://node451.github.io/CBOMx-Website/assets/scan-preview.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="880">
+  <meta property="og:image:alt" content="CBOMx terminal output showing a SHA-1 policy finding">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/cbomx.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../"><img src="../assets/cbomx.png" width="34" height="34" alt="">CBOMx</a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../get-started/">Get started</a>
+        <a href="../detection-coverage/">Coverage</a>
+        <a href="../post-quantum-cryptography/">PQC discovery</a>
+        <a href="../ci-policy/" aria-current="page">CI policy</a>
+      </nav>
+      <a class="source-link" href="https://github.com/AKG451/CBOMX">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container guide">
+      <header class="guide-heading">
+        <h1>Cryptography policy checks in CI</h1>
+        <p class="lead">Generate a cryptographic bill of materials from the final build artifact and evaluate the findings with rules your team chooses.</p>
+      </header>
+      <div class="guide-body">
+        <section>
+          <h2>Run a scan and write reports</h2>
+          <pre class="code-block" tabindex="0"><code>cbomx scan ./build/my-app --strict --format both \
+  -o inventory.cbom.json --sarif crypto-findings.sarif</code></pre>
+          <p>Use the terminal summary for review, the CycloneDX CBOM for inventory, and SARIF for machine-readable findings.</p>
+        </section>
+        <section>
+          <h2>Gate a build on deprecated cryptography</h2>
+          <pre class="code-block" tabindex="0"><code>cbomx check inventory.cbom.json --strict --fail-on-broken</code></pre>
+          <p><code>--fail-on-broken</code> can fail a build on a finding such as SHA-1. <code>--fail-on-quantum-vulnerable</code> enables a separate gate for classical asymmetric algorithms. Enable the gates that fit your release policy.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>CLI exit codes</caption>
+              <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0</th><td>No enabled gate triggered.</td></tr>
+                <tr><th scope="row">1</th><td>CLI usage or I/O error.</td></tr>
+                <tr><th scope="row">2</th><td>The broken or deprecated crypto gate triggered.</td></tr>
+                <tr><th scope="row">3</th><td>The quantum-vulnerable crypto gate triggered.</td></tr>
+                <tr><th scope="row">4</th><td>A gate detected partial or unsupported inspection.</td></tr>
+                <tr><th scope="row">5</th><td>The input CBOM was malformed or lacked required structure.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Read the rule ID and flagged asset in the policy findings when a gate fails. On the SHA-1 demo, exit code <code>2</code> accompanies <code>CRYPTO-DEPRECATED-001 (SHA-1)</code>.</p>
+        </section>
+        <section>
+          <h2>Run CBOMx in GitHub Actions</h2>
+          <p>Add this step after your build. The action uses strict coverage by default and verifies the release archive checksum when pinned to an exact release tag.</p>
+          <pre class="code-block" tabindex="0"><code>- name: Scan release artifact
+  uses: AKG451/CBOMX@v0.1.0-alpha.1
+  with:
+    target: ./build/my-app
+    output: inventory.cbom.json
+    sarif: crypto-findings.sarif
+    fail-on-broken: 'true'</code></pre>
+          <p>See the <a href="https://github.com/AKG451/CBOMX/blob/v0.1.0-alpha.1/action.yml">action inputs</a> and the <a href="https://github.com/AKG451/CBOMX/blob/main/docs/COMPLIANCE_EO14412_RBI_QSAFE.md">policy profile guide</a> for additional options.</p>
+        </section></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="../"><img src="../assets/cbomx.png" width="28" height="28" alt="">CBOMx</a>
+      <p>Website maintained by <a href="https://github.com/node451">Node451</a></p>
+      <nav aria-label="Project links">
+        <a href="https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1">Release</a>
+        <a href="https://github.com/AKG451/CBOMX/issues/new?template=alpha_feedback.yml">Alpha feedback</a>
+        <a href="https://github.com/node451/CBOMx-Website#contributing">Contribute to this site</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

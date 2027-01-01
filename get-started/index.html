@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download CBOMx and Generate Your First CycloneDX CBOM</title>
+  <meta name="description" content="Download CBOMx for Linux, macOS, or Windows. Verify the archive, scan a compiled binary, and export your first CycloneDX cryptography inventory.">
+  <link rel="canonical" href="https://node451.github.io/CBOMx-Website/get-started/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CBOMx">
+  <meta property="og:title" content="Download CBOMx and Generate Your First CycloneDX CBOM">
+  <meta property="og:description" content="Download CBOMx for Linux, macOS, or Windows. Verify the archive, scan a compiled binary, and export your first CycloneDX cryptography inventory.">
+  <meta property="og:url" content="https://node451.github.io/CBOMx-Website/get-started/">
+  <meta property="og:image" content="https://node451.github.io/CBOMx-Website/assets/scan-preview.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="880">
+  <meta property="og:image:alt" content="CBOMx terminal output showing a SHA-1 policy finding">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/cbomx.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../"><img src="../assets/cbomx.png" width="34" height="34" alt="">CBOMx</a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../get-started/" aria-current="page">Get started</a>
+        <a href="../detection-coverage/">Coverage</a>
+        <a href="../post-quantum-cryptography/">PQC discovery</a>
+        <a href="../ci-policy/">CI policy</a>
+      </nav>
+      <a class="source-link" href="https://github.com/AKG451/CBOMX">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container guide">
+      <header class="guide-heading">
+        <h1>Install CBOMx and generate a CBOM</h1>
+        <p class="lead">Download the public alpha, verify the release archive, and scan a binary you already have.</p>
+      </header>
+      <div class="guide-body">
+        <section>
+          <h2>Download v0.1.0-alpha.1</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Release archives by platform</caption>
+              <thead><tr><th scope="col">Platform</th><th scope="col">Architecture</th><th scope="col">Archive</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Linux</th><td>x86-64</td><td><a href="https://github.com/AKG451/CBOMX/releases/download/v0.1.0-alpha.1/cbomx-0.1.0-alpha.1-linux-amd64.tar.gz">Download Linux x86-64</a></td></tr>
+                <tr><th scope="row">Linux</th><td>ARM64</td><td><a href="https://github.com/AKG451/CBOMX/releases/download/v0.1.0-alpha.1/cbomx-0.1.0-alpha.1-linux-arm64.tar.gz">Download Linux ARM64</a></td></tr>
+                <tr><th scope="row">macOS</th><td>Apple silicon</td><td><a href="https://github.com/AKG451/CBOMX/releases/download/v0.1.0-alpha.1/cbomx-0.1.0-alpha.1-darwin-arm64.tar.gz">Download macOS Apple silicon</a></td></tr>
+                <tr><th scope="row">macOS</th><td>Intel</td><td><a href="https://github.com/AKG451/CBOMX/releases/download/v0.1.0-alpha.1/cbomx-0.1.0-alpha.1-darwin-amd64.tar.gz">Download macOS Intel</a></td></tr>
+                <tr><th scope="row">Windows</th><td>x86-64</td><td><a href="https://github.com/AKG451/CBOMX/releases/download/v0.1.0-alpha.1/cbomx-0.1.0-alpha.1-windows-amd64.zip">Download Windows x86-64</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The <a href="https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1">release notes</a> also include <a href="https://github.com/AKG451/CBOMX/releases/download/v0.1.0-alpha.1/SHA256SUMS">SHA256SUMS</a> and Sigstore bundles.</p>
+        </section>
+        <section>
+          <h2>Verify the download</h2>
+          <p>Compute the SHA-256 checksum of your archive, then compare it with the line for that archive in <code>SHA256SUMS</code>. For example, on Linux x86-64:</p>
+          <pre class="code-block" tabindex="0"><code>sha256sum cbomx-0.1.0-alpha.1-linux-amd64.tar.gz</code></pre>
+          <p>On macOS, use <code>shasum -a 256</code> with the archive filename. In PowerShell, use <code>Get-FileHash -Algorithm SHA256</code> with the ZIP filename.</p>
+        </section>
+        <section>
+          <h2>Scan a binary</h2>
+          <p>Extract the archive and run these commands from the directory containing <code>cbomx</code>. Substitute the path to your executable for <code>./my-app</code>.</p>
+          <pre class="code-block" tabindex="0"><code>./cbomx --version
+./cbomx scan ./my-app --strict --format both -o inventory.cbom.json</code></pre>
+          <p>On Windows, run <code>.\cbomx.exe</code> and point it at a local executable. <code>--format both</code> prints a terminal summary and writes CycloneDX JSON to the path passed to <code>-o</code>.</p>
+        </section>
+        <section>
+          <h2>Read the report</h2>
+          <p>The report records the assets that matched, the evidence that led to each finding, and the scope of the scan. <code>--strict</code> makes partial or unsupported inspection a distinct failure. Read the <a href="../detection-coverage/">coverage guide</a> before using results to make decisions about software dependencies.</p>
+          <p>Next, <a href="../ci-policy/">run a policy check in CI</a> or <a href="https://github.com/AKG451/CBOMX/issues/new?template=alpha_feedback.yml">share your alpha test result</a>.</p>
+        </section></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="../"><img src="../assets/cbomx.png" width="28" height="28" alt="">CBOMx</a>
+      <p>Website maintained by <a href="https://github.com/node451">Node451</a></p>
+      <nav aria-label="Project links">
+        <a href="https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1">Release</a>
+        <a href="https://github.com/AKG451/CBOMX/issues/new?template=alpha_feedback.yml">Alpha feedback</a>
+        <a href="https://github.com/node451/CBOMx-Website#contributing">Contribute to this site</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

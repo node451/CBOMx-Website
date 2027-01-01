@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-Quantum Cryptography Discovery for Software | CBOMx</title>
+  <meta name="description" content="Inventory evidence of ML-KEM, ML-DSA, SLH-DSA, and classical cryptography in compiled artifacts to support post-quantum migration planning.">
+  <link rel="canonical" href="https://node451.github.io/CBOMx-Website/post-quantum-cryptography/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CBOMx">
+  <meta property="og:title" content="Post-Quantum Cryptography Discovery for Software | CBOMx">
+  <meta property="og:description" content="Inventory evidence of ML-KEM, ML-DSA, SLH-DSA, and classical cryptography in compiled artifacts to support post-quantum migration planning.">
+  <meta property="og:url" content="https://node451.github.io/CBOMx-Website/post-quantum-cryptography/">
+  <meta property="og:image" content="https://node451.github.io/CBOMx-Website/assets/scan-preview.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="880">
+  <meta property="og:image:alt" content="CBOMx terminal output showing a SHA-1 policy finding">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/cbomx.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../"><img src="../assets/cbomx.png" width="34" height="34" alt="">CBOMx</a>
+      <nav aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../get-started/">Get started</a>
+        <a href="../detection-coverage/">Coverage</a>
+        <a href="../post-quantum-cryptography/" aria-current="page">PQC discovery</a>
+        <a href="../ci-policy/">CI policy</a>
+      </nav>
+      <a class="source-link" href="https://github.com/AKG451/CBOMX">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container guide">
+      <header class="guide-heading">
+        <h1>Post-quantum cryptography discovery</h1>
+        <p class="lead">Start a crypto inventory from what you ship. CBOMx records available evidence of post-quantum and classical algorithms so you can investigate dependencies before planning a migration.</p>
+      </header>
+      <div class="guide-body">
+        <section>
+          <h2>Which post-quantum algorithms can CBOMx detect?</h2>
+          <p>CBOMx recognizes evidence for ML-KEM, ML-DSA, and SLH-DSA, among other families. Depending on the artifact and the algorithm, this can come from symbols, OIDs, constants, or certificate parameters. Its CI exercises ML-KEM-768, ML-DSA-65, and SLH-DSA-SHA2-128s with a compiled liboqs fixture.</p>
+          <p>Run <code>cbomx catalog</code> to see the catalog in your installed version. Coverage varies with the library, build, and available <a href="../detection-coverage/">evidence</a>.</p>
+        </section>
+        <section>
+          <h2>Use the inventory to plan a migration</h2>
+          <ol class="steps">
+            <li>Scan the executable, libraries, or image archive you plan to distribute and save a CycloneDX CBOM.</li>
+            <li>Review classical public-key findings such as RSA or ECDH, then trace each finding back to the artifact and evidence recorded in the report.</li>
+            <li>Compare the inventory with runtime configuration, external dependencies, and the cryptographic requirements for your deployment.</li>
+          </ol>
+          <pre class="code-block" tabindex="0"><code>cbomx scan ./my-app --strict --format both -o inventory.cbom.json</code></pre>
+          <p>When a post-quantum identifier or symbol is present, review the evidence before drawing conclusions about the deployed system. Runtime configuration determines which algorithms are actually used.</p>
+        </section>
+        <section>
+          <h2>Check a CBOM against policy</h2>
+          <p>Run checks against an existing inventory and export findings as SARIF. The <a href="../ci-policy/">CI policy guide</a> explains the gates and how to distinguish them from input or coverage failures.</p>
+        </section></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="../"><img src="../assets/cbomx.png" width="28" height="28" alt="">CBOMx</a>
+      <p>Website maintained by <a href="https://github.com/node451">Node451</a></p>
+      <nav aria-label="Project links">
+        <a href="https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1">Release</a>
+        <a href="https://github.com/AKG451/CBOMX/issues/new?template=alpha_feedback.yml">Alpha feedback</a>
+        <a href="https://github.com/node451/CBOMx-Website#contributing">Contribute to this site</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
