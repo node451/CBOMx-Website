@@ -12,9 +12,9 @@
   <meta property="og:description" content="Scan release artifacts in CI, export CycloneDX CBOM and SARIF, and fail builds on deprecated or quantum-vulnerable crypto with CBOMx.">
   <meta property="og:url" content="https://node451.github.io/CBOMx-Website/ci-policy/">
   <meta property="og:image" content="https://node451.github.io/CBOMx-Website/assets/scan-preview.png">
-  <meta property="og:image:width" content="1400">
-  <meta property="og:image:height" content="880">
-  <meta property="og:image:alt" content="CBOMx terminal output showing a SHA-1 policy finding">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CBOMx scan of OpenSSL showing cryptographic assets and policy findings">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/cbomx.png">
   <link rel="stylesheet" href="../assets/site.css">
@@ -31,7 +31,7 @@
         <a href="../post-quantum-cryptography/" aria-label="Post-quantum cryptography discovery">PQC</a>
         <a href="../ci-policy/" aria-current="page">CI policy</a>
       </nav>
-      <a class="source-link" href="https://github.com/AKG451/CBOMX">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="source-link" href="https://github.com/node451/CBOMX">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="main">
@@ -65,19 +65,20 @@
               </tbody>
             </table>
           </div>
-          <p>Read the rule ID and flagged asset in the policy findings when a gate fails. On the SHA-1 demo, exit code <code>2</code> accompanies <code>CRYPTO-DEPRECATED-001 (SHA-1)</code>.</p>
+          <p>Read the rule ID and flagged asset in the policy findings when a gate fails. In the OpenSSL walkthrough, exit code <code>2</code> accompanies <code>CRYPTO-DEPRECATED-001 (SHA-1)</code>.</p>
         </section>
         <section>
           <h2>Run CBOMx in GitHub Actions</h2>
-          <p>Add this step after your build. The action uses strict coverage by default and verifies the release archive checksum when pinned to an exact release tag.</p>
+          <p>Start with the <a href="https://github.com/node451/CBOMX/blob/main/examples/github-actions/crypto-inventory.yml">advisory workflow</a>. It uploads a CycloneDX CBOM and a SARIF report for review. Point <code>target</code> at the executable or Docker or OCI archive your build produces.</p>
           <pre class="code-block" tabindex="0"><code>- name: Scan release artifact
-  uses: AKG451/CBOMX@v0.1.0-alpha.1
+  uses: node451/CBOMX@v0.1.0
   with:
     target: ./build/my-app
     output: inventory.cbom.json
     sarif: crypto-findings.sarif
-    fail-on-broken: 'true'</code></pre>
-          <p>See the <a href="https://github.com/AKG451/CBOMX/blob/v0.1.0-alpha.1/action.yml">action inputs</a> and the <a href="https://github.com/AKG451/CBOMX/blob/main/docs/COMPLIANCE_EO14412_RBI_QSAFE.md">policy profile guide</a> for additional options.</p>
+    strict: 'false'
+    fail-on-broken: 'false'</code></pre>
+          <p>Review evidence and coverage in the uploaded reports, then enable the gates your releases need. The exact release tag lets the Action verify the archive checksum. See the <a href="https://github.com/node451/CBOMX/blob/main/docs/CI_QUICKSTART.md">CI quickstart</a> for release job and container examples.</p>
         </section></div>
     </div>
   </main>
@@ -86,8 +87,8 @@
       <a class="brand" href="../"><img src="../assets/cbomx.png" width="28" height="28" alt="">CBOMx</a>
       <p>Website maintained by <a href="https://github.com/node451">Node451</a></p>
       <nav aria-label="Project links">
-        <a href="https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1">Release</a>
-        <a href="https://github.com/AKG451/CBOMX/issues/new?template=alpha_feedback.yml">Alpha feedback</a>
+        <a href="https://github.com/node451/CBOMX/releases/tag/v0.1.0">Release</a>
+        <a href="https://github.com/node451/CBOMX/issues/new?template=alpha_feedback.yml">Release feedback</a>
         <a href="https://github.com/node451/CBOMx-Website#contributing">Contribute to this site</a>
       </nav>
     </div>

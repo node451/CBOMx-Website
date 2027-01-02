@@ -12,9 +12,9 @@
   <meta property="og:description" content="Open-source CLI to discover classical and post-quantum cryptography in binaries, containers, and firmware. Generate CycloneDX CBOMs and enforce crypto policy in CI.">
   <meta property="og:url" content="https://node451.github.io/CBOMx-Website/">
   <meta property="og:image" content="https://node451.github.io/CBOMx-Website/assets/scan-preview.png">
-  <meta property="og:image:width" content="1400">
-  <meta property="og:image:height" content="880">
-  <meta property="og:image:alt" content="CBOMx terminal output showing a SHA-1 policy finding">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CBOMx scan of OpenSSL showing cryptographic assets and policy findings">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="./assets/cbomx.png">
   <link rel="stylesheet" href="./assets/site.css">
@@ -27,9 +27,9 @@
       "description": "Open-source CLI for cryptography inventory in compiled binaries, container archives, and firmware.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux, macOS, Windows",
-      "softwareVersion": "0.1.0-alpha.1",
-      "downloadUrl": "https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1",
-      "license": "https://github.com/AKG451/CBOMX/blob/main/LICENSE",
+      "softwareVersion": "0.1.0",
+      "downloadUrl": "https://github.com/node451/CBOMX/releases/tag/v0.1.0",
+      "license": "https://github.com/node451/CBOMX/blob/main/LICENSE",
       "offers": {
         "@type": "Offer",
         "price": 0,
@@ -50,43 +50,43 @@
         <a href="./post-quantum-cryptography/" aria-label="Post-quantum cryptography discovery">PQC</a>
         <a href="./ci-policy/">CI policy</a>
       </nav>
-      <a class="source-link" href="https://github.com/AKG451/CBOMX">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="source-link" href="https://github.com/node451/CBOMX">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
   <main id="main">
     <section class="hero">
       <div class="container hero-layout">
         <div>
-          <a class="release-tag" href="https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1"><span aria-hidden="true"></span>Public alpha <span class="release-version">v0.1.0-alpha.1</span></a>
+          <a class="release-tag" href="https://github.com/node451/CBOMX/releases/tag/v0.1.0"><span aria-hidden="true"></span>Release <span class="release-version">v0.1.0</span></a>
           <h1>Cryptography inventory for shipped software.</h1>
           <p class="lead">CBOMx scans compiled binaries, container archives, and firmware for cryptographic evidence and turns the findings into a CycloneDX cryptographic bill of materials (CBOM).</p>
           <div class="actions">
             <a class="button primary" href="get-started/">Get started <span aria-hidden="true">→</span></a>
-            <a class="button secondary" href="https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1">Download alpha <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://github.com/node451/CBOMX/releases/tag/v0.1.0">Download CBOMx <span aria-hidden="true">↗</span></a>
           </div>
           <p class="platforms">Linux, macOS, and Windows <span aria-hidden="true">·</span> Apache-2.0</p>
         </div>
         <figure class="scan-example">
           <div class="terminal">
-            <div class="terminal-header"><span class="terminal-icon" aria-hidden="true">›_</span><span>CBOMx CLI</span><span class="terminal-file">sha1-demo</span></div>
+            <div class="terminal-header"><span class="terminal-icon" aria-hidden="true">›_</span><span>CBOMx CLI</span><span class="terminal-file">openssl</span></div>
             <div class="terminal-content">
-              <pre tabindex="0"><code><span class="prompt">$</span> cbomx scan ./sha1-demo --strict \
-  --fail-on-broken --format summary
+              <pre tabindex="0"><code><span class="prompt">$</span> cbomx scan /usr/bin/openssl --strict \
+  --format summary
 
 <span class="terminal-label">Scan Coverage</span>  <span class="success">complete</span>
-<span class="terminal-label">Crypto Assets</span>   1
+<span class="terminal-label">Crypto Assets</span>   15
 
-<span class="terminal-label">Detected Cryptographic Assets</span>
-  <span class="flagged">SHA-1</span> [algorithm] · deprecated-broken
+<span class="terminal-label">Selected Assets</span>
+  - AES-256-CBC   - RSA
+  - SHA-256       - PBKDF2
+  - SHA-1         - TLS 1.3
 
 <span class="terminal-label">Policy Findings</span>
   <span class="policy-error">[ERROR]</span> CRYPTO-DEPRECATED-001 (SHA-1)
-
-<span class="prompt">$</span> echo $?
-<span class="policy-error">2</span></code></pre>
+  <span class="flagged">[WARN]</span>  EO14412-CNSA2-001 (RSA)</code></pre>
             </div>
           </div>
-          <figcaption>Excerpt from a scan of the <a href="https://github.com/AKG451/CBOMX/blob/main/examples/sha1_demo.c">OpenSSL SHA-1 demo</a>.</figcaption>
+          <figcaption>Selected findings from the <a href="https://github.com/node451/CBOMX/blob/main/docs/DEMO.md">OpenSSL inventory walkthrough</a>.</figcaption>
         </figure>
       </div>
     </section>
@@ -120,11 +120,11 @@
       <section class="home-section sample-strip">
         <div>
           <h2>See a sample report</h2>
-          <p>Review the CycloneDX inventory and SARIF findings from the same SHA-1 demo.</p>
+          <p>Explore the CycloneDX inventory and SARIF findings from the packaged Ubuntu OpenSSL executable.</p>
         </div>
         <div class="actions">
-          <a class="button secondary" href="https://github.com/AKG451/CBOMX/blob/main/examples/sha1-demo-1.7.cbom.json">CycloneDX JSON <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="https://github.com/AKG451/CBOMX/blob/main/examples/sha1-demo.sarif">SARIF <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/node451/CBOMX/blob/main/examples/openssl-inventory.cbom.json">CycloneDX JSON <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/node451/CBOMX/blob/main/examples/openssl-inventory.sarif">SARIF <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </div>
@@ -134,8 +134,8 @@
       <a class="brand" href="./"><img src="./assets/cbomx.png" width="28" height="28" alt="">CBOMx</a>
       <p>Website maintained by <a href="https://github.com/node451">Node451</a></p>
       <nav aria-label="Project links">
-        <a href="https://github.com/AKG451/CBOMX/releases/tag/v0.1.0-alpha.1">Release</a>
-        <a href="https://github.com/AKG451/CBOMX/issues/new?template=alpha_feedback.yml">Alpha feedback</a>
+        <a href="https://github.com/node451/CBOMX/releases/tag/v0.1.0">Release</a>
+        <a href="https://github.com/node451/CBOMX/issues/new?template=alpha_feedback.yml">Release feedback</a>
         <a href="https://github.com/node451/CBOMx-Website#contributing">Contribute to this site</a>
       </nav>
     </div>

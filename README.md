@@ -1,6 +1,6 @@
 # CBOMx website
 
-Public documentation and downloads for [CBOMx](https://github.com/AKG451/CBOMX), a CLI that inventories cryptography in binaries, container archives, and firmware.
+Public documentation and downloads for [CBOMx](https://github.com/node451/CBOMX), a CLI that inventories cryptography in binaries, container archives, and firmware.
 
 The intended GitHub Pages URL is [node451.github.io/CBOMx-Website](https://node451.github.io/CBOMx-Website/). The website uses static HTML and one shared stylesheet. Links to project releases and the source repository point to the CBOMx project.
 
@@ -14,7 +14,7 @@ python3 -m http.server 8000
 
 ## Contributing
 
-Open a pull request in this repository for page copy, examples, accessibility, and layout changes. For scanner behavior or release problems, use the [CBOMx issue tracker](https://github.com/AKG451/CBOMX/issues).
+Open a pull request in this repository for page copy, examples, accessibility, and layout changes. For scanner behavior or release problems, use the [CBOMx issue tracker](https://github.com/node451/CBOMX/issues).
 
 - Edit the corresponding `index.html` for the home page, quickstart, detection coverage, post-quantum discovery, or CI policy.
 - Use relative internal links so they work under the GitHub Pages project path and in the local preview.
